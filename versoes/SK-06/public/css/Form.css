@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #1A1A1A; /* Texto similar ao restante do site */
+    background: linear-gradient(to bottom, #F0F4F8, #E0E7EE); /* Gradiente da Home */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: #FFFFFF; /* Fundo Branco */
+    box-shadow: 0 4px 8px #C1E4F8; /* Azul Claro */
+    animation: fadeIn 0.5s ease-in-out;
+    box-sizing: border-box; /* Garante que padding seja incluído no cálculo */
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.formLogin {
+    width: 100%; /* Ajuste do formulário */
+}
+
+.formLogin h1 {
+    margin: 0 0 20px;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #1E3A56; /* Azul Escuro da Home */
+    text-align: center;
+}
+
+.formLogin p {
+    font-size: 14px;
+    color: #033244; /* Azul Similar à Home */
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.formLogin label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #4A4A4A;
+}
+
+.formLogin input {
+    width: calc(100% - 24px); /* Ajuste para caber na div */
+    max-width: 100%; /* Impede que exceda os limites */
+    padding: 12px;
+    margin: 10px 0;
+    font-size: 14px;
+    border: 1px solid #D1D5DB; /* Cinza Claro da Home */
+    border-radius: 4px;
+    outline: none;
+    transition: all 0.3s ease-in-out;
+    box-sizing: border-box; /* Inclui padding e borda no cálculo */
+}
+
+.formLogin input:focus {
+    border-color: #1E3A56; /* Azul Escuro */
+    box-shadow: 0 0 5px rgba(30, 58, 86, 0.5); /* Azul Escuro com transparência */
+}
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    background-color: #1E3A56; /* Azul Escuro */
+    color: #FFFFFF; /* Texto Branco */
+}
+
+.btn:hover {
+    background-color: #033244; /* Azul mais escuro */
+    transform: translateY(-2px);
+    box-shadow: 0px 8px 15px rgba(30, 58, 86, 0.3);
+}
+
+.btn-secondary {
+    background-color: #E0E7EE; /* Gradiente mais claro da Home */
+    color: #1E3A56; /* Azul Escuro */
+}
+
+.btn-secondary:hover {
+    background-color: #D1D5DB; /* Cinza Claro */
+    transform: translateY(-2px);
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.check input {
+    margin: 0;
+    width: auto;
+    height: auto;
+}
+
+.check label {
+    font-size: 14px;
+    color: #6C757D; /* Cinza neutro */
+}

@@ -1,0 +1,62 @@
+{
+  "id": "SK-08",
+  "source_relative_path": "BACKUP 3° Ano/3° Ano/PW/versões antigas Sports Kings/SportsKings Tentativa Migrate/laravel/aula",
+  "historical_core_signature": "9a015b6ed849b184c1a01ffc514a4b925989337c7dcc6ce65101963301844ab3",
+  "historical_chronology_class": "E",
+  "chronology_not_proved": true,
+  "nearest_public_commits": [
+    "77606b9f7b0eeebb97485e5ed1bd8a83c41eb5e5"
+  ],
+  "copied_or_derived_files_before_documentation": 101,
+  "omitted_media": [],
+  "private_origin_retained": true,
+  "copy_transformations": [
+    ".env.example: replace_safe_env_example",
+    "database/factories/UserFactory.php: sanitize_factory_fixture"
+  ],
+  "restored_media": [
+    {
+      "relative_path": "public/favicon.ico",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "format": "empty_original_placeholder"
+    },
+    {
+      "relative_path": "public/images/1.png",
+      "bytes": 25815,
+      "sha256": "2534437719e543aab6fadcc10df85d0507f05f4700d619795b35f8e73c37d52d",
+      "format": "PNG"
+    },
+    {
+      "relative_path": "public/images/2.png",
+      "bytes": 25003,
+      "sha256": "5180ce967f441932268eb1a135cd2c12ca737c209fb2350ac27553347d199979",
+      "format": "PNG"
+    },
+    {
+      "relative_path": "public/images/MichaelJordan.jfif",
+      "bytes": 182576,
+      "sha256": "29b5848888d3abe6f34b911460e7d638513210d34ed454da03965964ff6441fa",
+      "format": "JPEG"
+    },
+    {
+      "relative_path": "public/images/capibara.jfif",
+      "bytes": 9144,
+      "sha256": "5138fe56fababf02f9371edf57261d590720dde241fbb9128d142f74b0db0b95",
+      "format": "JPEG"
+    },
+    {
+      "relative_path": "public/images/d9c7abaa-df90-44ff-951e-f3332d9b4383.jfif",
+      "bytes": 144666,
+      "sha256": "86b132c525fc1a7faca4e328fb3e1b6519a3894f631ae3c6e5f0cd17dc57d2ef",
+      "format": "JPEG"
+    },
+    {
+      "relative_path": "public/images/jararé.jfif",
+      "bytes": 8967,
+      "sha256": "22adcc9bc772fe4584046b5580a28f4e3077da8705065baadc93d313015fb7d3",
+      "format": "JPEG"
+    }
+  ],
+  "media_review": "Integridade conferida; imagens inspecionadas, videos amostrados e sem audio. Nenhuma restricao expressa ou dado privado identificado na revisao; nao e certificacao universal de licenca."
+}

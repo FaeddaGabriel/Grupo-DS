@@ -1,0 +1,16 @@
+# Nao incluir configuracoes privadas, dependencias e runtime.
+.env
+.env.*
+!.env.example
+**/vendor/
+**/node_modules/
+**/.git/
+**/.metadata/
+**/.venv/
+**/__pycache__/
+**/bootstrap/cache/*.php
+**/*.log
+**/auth.json
+**/.npmrc
+**/*.sqlite
+**/*.db

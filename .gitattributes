@@ -1,0 +1,2 @@
+# Preservar bytes historicos; nao normalizar CRLF/LF na inclusao.
+* -text

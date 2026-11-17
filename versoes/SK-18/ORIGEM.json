@@ -1,0 +1,99 @@
+{
+  "id": "SK-18",
+  "source_relative_path": "PW3/Sports KINGS/Versões antigas Sports Kings/Sports Kings Quase Completo/laravel/aula",
+  "historical_core_signature": "8b0d97794db354254934af852dd7fe747a7b09e3607750cea48135807be970aa",
+  "historical_chronology_class": "B",
+  "chronology_not_proved": true,
+  "nearest_public_commits": [
+    "77606b9f7b0eeebb97485e5ed1bd8a83c41eb5e5"
+  ],
+  "copied_or_derived_files_before_documentation": 112,
+  "omitted_media": [],
+  "private_origin_retained": true,
+  "copy_transformations": [
+    ".env.example: replace_safe_env_example",
+    "database/factories/UserFactory.php: sanitize_factory_fixture",
+    "bdsportskings.sql: derive_schema_only"
+  ],
+  "restored_media": [
+    {
+      "relative_path": "public/favicon.ico",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "format": "empty_original_placeholder"
+    },
+    {
+      "relative_path": "public/images/1.png",
+      "bytes": 25815,
+      "sha256": "2534437719e543aab6fadcc10df85d0507f05f4700d619795b35f8e73c37d52d",
+      "format": "PNG"
+    },
+    {
+      "relative_path": "public/images/2.png",
+      "bytes": 25003,
+      "sha256": "5180ce967f441932268eb1a135cd2c12ca737c209fb2350ac27553347d199979",
+      "format": "PNG"
+    },
+    {
+      "relative_path": "public/images/MichaelJordan.jfif",
+      "bytes": 182576,
+      "sha256": "29b5848888d3abe6f34b911460e7d638513210d34ed454da03965964ff6441fa",
+      "format": "JPEG"
+    },
+    {
+      "relative_path": "public/images/OIP.jpg",
+      "bytes": 10748,
+      "sha256": "daf72aa4923006018438c49dbd6b3f08d7e828facfce20fa717aee375f47fd0e",
+      "format": "JPEG"
+    },
+    {
+      "relative_path": "public/images/OIP1.jpeg",
+      "bytes": 8656,
+      "sha256": "4a15acac39559bae4a689be08385e5b6bad4e48697e3ede29e3a57fee9b6f6f0",
+      "format": "JPEG"
+    },
+    {
+      "relative_path": "public/images/Picsart_25-03-15_18-37-11-592.mp4",
+      "bytes": 4128409,
+      "sha256": "aef5ac7eec15e4acf6719664f18b1b0aad460f2e9adf8bde8a5eca384591af8a",
+      "format": "MP4"
+    },
+    {
+      "relative_path": "public/images/Picsart_25-03-15_18-42-16-431.mp4",
+      "bytes": 1849388,
+      "sha256": "e26bfb8cecffc00d1e940ecbfe68900cf807ba0dbdec708a4c1a052541334644",
+      "format": "MP4"
+    },
+    {
+      "relative_path": "public/images/Picsart_25-03-16_00-55-08-638.png",
+      "bytes": 170770,
+      "sha256": "783038e6fa471903beb96c4d049a15b0fc4f0f6116e1f6dc95af9ef21fa45357",
+      "format": "PNG"
+    },
+    {
+      "relative_path": "public/images/capibara.jfif",
+      "bytes": 9144,
+      "sha256": "5138fe56fababf02f9371edf57261d590720dde241fbb9128d142f74b0db0b95",
+      "format": "JPEG"
+    },
+    {
+      "relative_path": "public/images/d9c7abaa-df90-44ff-951e-f3332d9b4383.jfif",
+      "bytes": 144666,
+      "sha256": "86b132c525fc1a7faca4e328fb3e1b6519a3894f631ae3c6e5f0cd17dc57d2ef",
+      "format": "JPEG"
+    },
+    {
+      "relative_path": "public/images/i.jpg",
+      "bytes": 17303,
+      "sha256": "da96d7dee0755ecb315c4c36e599ede9fa44389baeca0a05d163985eb8d30f8b",
+      "format": "JPEG"
+    },
+    {
+      "relative_path": "public/images/jararé.jfif",
+      "bytes": 8967,
+      "sha256": "22adcc9bc772fe4584046b5580a28f4e3077da8705065baadc93d313015fb7d3",
+      "format": "JPEG"
+    }
+  ],
+  "media_review": "Integridade conferida; imagens inspecionadas, videos amostrados e sem audio. Nenhuma restricao expressa ou dado privado identificado na revisao; nao e certificacao universal de licenca."
+}

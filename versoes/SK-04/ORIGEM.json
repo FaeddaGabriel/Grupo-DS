@@ -1,0 +1,44 @@
+{
+  "id": "SK-04",
+  "source_relative_path": "BACKUP 3° Ano/3° Ano/PW/versões antigas Sports Kings/SportsKings/laravel/aula",
+  "historical_core_signature": "ea493d91654e93861a9f88625a4c9a7171a26df2cc7a07c66fda1416f1f3a7e5",
+  "historical_chronology_class": "E",
+  "chronology_not_proved": true,
+  "nearest_public_commits": [
+    "ac8813a5abcf2374dbf3ac24b9631c7903f2ca6a"
+  ],
+  "copied_or_derived_files_before_documentation": 93,
+  "omitted_media": [],
+  "private_origin_retained": true,
+  "copy_transformations": [
+    ".env.example: replace_safe_env_example",
+    "database/factories/UserFactory.php: sanitize_factory_fixture"
+  ],
+  "restored_media": [
+    {
+      "relative_path": "public/favicon.ico",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "format": "empty_original_placeholder"
+    },
+    {
+      "relative_path": "public/images/MichaelJordan.jfif",
+      "bytes": 182576,
+      "sha256": "29b5848888d3abe6f34b911460e7d638513210d34ed454da03965964ff6441fa",
+      "format": "JPEG"
+    },
+    {
+      "relative_path": "public/images/capibara.jfif",
+      "bytes": 9144,
+      "sha256": "5138fe56fababf02f9371edf57261d590720dde241fbb9128d142f74b0db0b95",
+      "format": "JPEG"
+    },
+    {
+      "relative_path": "public/images/jararé.jfif",
+      "bytes": 8967,
+      "sha256": "22adcc9bc772fe4584046b5580a28f4e3077da8705065baadc93d313015fb7d3",
+      "format": "JPEG"
+    }
+  ],
+  "media_review": "Integridade conferida; imagens inspecionadas, videos amostrados e sem audio. Nenhuma restricao expressa ou dado privado identificado na revisao; nao e certificacao universal de licenca."
+}

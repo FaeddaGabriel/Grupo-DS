@@ -1,0 +1,40 @@
+.topnav {
+    background-color: #3f08be;
+    overflow: hidden;
+    padding: 10px;
+}
+
+/* Remover os marcadores da lista */
+.topnav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex; /* Coloca os itens lado a lado */
+}
+
+/* Adicionar espaçamento entre os itens */
+.topnav ul li {
+    margin-right: 15px;
+}
+
+/* Estilizar os links */
+.topnav a {
+    display: block;
+    color: #f2f2f2;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    font-size: 17px;
+}
+
+/* Efeito hover */
+.topnav a:hover {
+    background-color: #ddd;
+    color: black;
+}
+
+/* Estilizar link ativo */
+.topnav a.active {
+    background-color: rgb(114, 14, 196);
+    color: white;
+}

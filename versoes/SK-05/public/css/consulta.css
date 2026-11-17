@@ -1,0 +1,118 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(to bottom, #1A1A1A, #1a0000); /* Preto para Vermelho Escuro */
+    color: #FFFFFF;
+    line-height: 1.6;
+}
+
+/* Header */
+.header {
+    background-color: #8B0000; /* Vermelho bem escuro */
+    padding: 20px;
+    text-align: center;
+    border-bottom: 3px solid #BF0000; /* Vermelho mais vivo */
+}
+
+.header h1 {
+    color: #FFFFFF;
+    margin: 0;
+}
+
+/* Container principal */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+/* Seção de consulta */
+.consulta {
+    margin-bottom: 40px;
+    background: #1A1A1A; /* Fundo Preto */
+    padding: 20px;
+    border: 2px solid #BF0000; /* Vermelho Vivo */
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(255, 0, 0, 0.5); /* Sombra Vermelha */
+}
+
+.consulta h2 {
+    margin-bottom: 20px;
+    color: #FF3333; /* Vermelho Intenso */
+    border-bottom: 2px solid #BF0000;
+    padding-bottom: 10px;
+}
+
+/* Tabelas */
+.table-responsive {
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table thead {
+    background-color: #BF0000; /* Vermelho Forte */
+}
+
+.table thead th {
+    padding: 12px;
+    text-align: left;
+    color: #FFFFFF;
+    font-weight: bold;
+}
+
+.table tbody tr {
+    border-bottom: 1px solid #8B0000; /* Vermelho Escuro */
+}
+
+.table tbody td {
+    padding: 12px;
+}
+
+.table tbody tr:nth-child(even) {
+    background-color: #600000; /* Vermelho Escuro */
+}
+
+.table tbody tr:hover {
+    background-color: #FF0000; /* Vermelho Vivo no Hover */
+}
+
+/* Link de retorno */
+.back-link {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.back-link a {
+    text-decoration: none;
+    color: #FFFFFF;
+    font-weight: bold;
+    border: 2px solid #FF0000;
+    padding: 10px 20px;
+    border-radius: 4px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.back-link a:hover {
+    background-color: #FF0000;
+    color: #1A1A1A;
+}
+
+/* Footer */
+.footer {
+    background-color: #8B0000; /* Vermelho Escuro */
+    text-align: center;
+    padding: 15px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    font-size: 0.9em;
+}
