@@ -29,6 +29,10 @@ Use uma instalação local descartável e escolha explicitamente uma **conta com
 
 Ao terminar, revogue apenas o token criado para o roteiro. No Tinker, busque novamente a mesma conta e execute `$user->tokens()->whereKey(<ID do token>)->delete();`. Verifique no Postman que o token revogado recebe HTTP 401.
 
+## Exportações CSV
+
+Alguns campos podem receber um apóstrofo inicial para reduzir a interpretação de texto como fórmula em planilhas. O efeito pode variar conforme o aplicativo e a forma de importação ou regravação do arquivo.
+
 ## Testes automatizados
 
 Com as dependências instaladas, habilite `pdo_sqlite` no PHP da CLI. A suíte usa SQLite em memória, sessões e cache em memória, arquivos de upload isolados e dados fictícios. Em um clone com configuração Laravel em cache, limpe a configuração local antes de testar.

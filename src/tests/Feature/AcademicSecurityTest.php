@@ -86,6 +86,43 @@ class AcademicSecurityTest extends TestCase
         $this->assertSame("'  =1+1", $users[1][1]);
     }
 
+    public function test_csv_protects_leading_controls_and_unicode_formulas_without_changing_plain_text(): void
+    {
+        $this->actingAs(User::factory()->create(["nivel_acesso" => 0]));
+
+        $cases = [
+            ["  =1+1", "'  =1+1"],
+            ["\tTexto", "'\tTexto"],
+            ["\nTexto", "'\nTexto"],
+            ["\r\nTexto", "'\r\nTexto"],
+            [" \tTexto", "' \tTexto"],
+            [" \r\nTexto", "' \r\nTexto"],
+            [" \t\r\n -1", "' \t\r\n -1"],
+            [" \u{FEFF}@valor", "' \u{FEFF}@valor"],
+            ["　＝1", "'　＝1"],
+            ["＋1", "'＋1"],
+            ["－1", "'－1"],
+            ["＠valor", "'＠valor"],
+            ['Texto; com "aspas"', 'Texto; com "aspas"'],
+            ["Texto\ncom quebra", "Texto\ncom quebra"],
+            ["  Texto comum", "  Texto comum"],
+        ];
+
+        foreach ($cases as $index => [$message, $expected]) {
+            ContatoModel::create([
+                "nomeContato" => "Caso " . $index,
+                "emailContato" => "caso" . $index . "@example.test",
+                "mensagemContato" => $message,
+            ]);
+        }
+
+        $rows = $this->csvRows("/contato-csv");
+        $this->assertSame(
+            array_column($cases, 1),
+            array_column(array_slice($rows, 1), 3),
+        );
+    }
+
     public function test_contact_rejects_invalid_input_and_saves_valid_input(): void
     {
         $this->from("/Contato")

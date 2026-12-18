@@ -125,7 +125,7 @@ class RelatorioController extends Controller
     {
         if (
             is_string($value) &&
-            preg_match('/^(?:[\t\r\n]|[\p{Z}\p{C}]*[=+@＝＋＠\-－])/u', $value)
+            preg_match('/^[\p{Z}\p{C}]*(?:[\t\r\n]|[=+@＝＋＠\-－])/u', $value)
         ) {
             return "'" . $value;
         }
