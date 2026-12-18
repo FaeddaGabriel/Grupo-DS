@@ -17,7 +17,7 @@ class PerfilController extends Controller
         $user = $request->user() ?? auth()->user();
 
         $request->validate([
-            "foto" => "required|image|mimes:jpeg,png,jpg,gif,svg|max:2048",
+            "foto" => "required|image|mimes:jpeg,png,gif,webp|max:2048",
         ]);
 
         $image = $request->file("foto");

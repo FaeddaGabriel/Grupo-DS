@@ -10,8 +10,8 @@ yarn-error.log
 /src/storage/*.key
 /src/vendor
 /src/.env
-/src/.env.backup
-/src/.env.production
+/src/.env.*
+!/src/.env.example
 /src/.phpunit.result.cache
 
 # Arquivos de IDEs

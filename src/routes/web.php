@@ -29,9 +29,9 @@ Route::post("/Contato/inserir", [ContatoController::class, "store"])->name(
 );
 
 Route::get("/Login", [LoginController::class, "exibirLogin"])->name("login");
-Route::post("/Login", [LoginController::class, "fazerLogin"])->name(
-    "login.process",
-);
+Route::post("/Login", [LoginController::class, "fazerLogin"])
+    ->middleware("throttle:30,1")
+    ->name("login.process");
 
 Route::get("/Cadastro", [CadastroController::class, "exibirCadastro"])->name(
     "cadastro",
@@ -68,17 +68,17 @@ Route::middleware(["auth"])->group(function () {
             ExerciciosController::class,
             "exercicio",
         ])->name("exercicio");
+
+        // Relatórios PDF e CSV
+        Route::get("/user-pdf", [RelatorioController::class, "userPdf"]);
+        Route::get("/Contato-pdf", [RelatorioController::class, "contatoPdf"]);
+
+        Route::get("/user-csv", [RelatorioController::class, "userCsv"])->name(
+            "user_csv.csv",
+        );
+        Route::get("/contato-csv", [
+            RelatorioController::class,
+            "contatoCsv",
+        ])->name("contato_csv.csv");
     });
 });
-
-// ROTAS DOS RELATÓRIOS - PDF
-Route::get("/user-pdf", [RelatorioController::class, "userPdf"]);
-Route::get("/Contato-pdf", [RelatorioController::class, "contatoPdf"]);
-
-// ROTAS DOS RELATÓRIOS - CSV
-Route::get("/user-csv", [RelatorioController::class, "userCsv"])->name(
-    "user_csv.csv",
-);
-Route::get("/contato-csv", [RelatorioController::class, "contatoCsv"])->name(
-    "contato_csv.csv",
-);

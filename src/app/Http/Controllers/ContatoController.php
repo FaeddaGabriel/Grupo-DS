@@ -18,8 +18,7 @@ class ContatoController extends Controller
     }
     public function exibirContato()
     {
-        $Contato = ContatoModel::all();
-        return view("paginas.contato", compact("Contato"));
+        return view("paginas.contato");
     }
     /**
      * Show the form for creating a new resource.
@@ -39,12 +38,17 @@ class ContatoController extends Controller
      */
     public function store(Request $request)
     {
-        $Contato = new ContatoModel(); //Contato é um objeto (da pra por qualquer nome)
+        $dados = $request->validate([
+            "txContNome" => "required|string|max:255",
+            "txContEmail" => "required|email|max:255",
+            "txContMsg" => "required|string|max:5000",
+        ]);
 
-        $Contato->nomeContato = $request->txContNome; //"nomeContato" é a coluna da tabela agora o "$Contato" é o objeto, txContNome é o mesmo que vai estar na view pra salvar, funciona tipo id
-        $Contato->emailContato = $request->txContEmail;
-        $Contato->mensagemContato = $request->txContMsg;
-        $Contato->save();
+        ContatoModel::create([
+            "nomeContato" => $dados["txContNome"],
+            "emailContato" => $dados["txContEmail"],
+            "mensagemContato" => $dados["txContMsg"],
+        ]);
 
         return redirect()
             ->action([ContatoController::class, "exibirContato"])

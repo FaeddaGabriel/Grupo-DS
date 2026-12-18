@@ -25,6 +25,10 @@
                 </div>
             @endif
 
+            @error("foto")
+                <p role="alert">{{ $message }}</p>
+            @enderror
+
             <!-- Imagem de perfil no topo, fica daora assim -->
             <div class="profile-picture-wrapper">
                 @if (auth()->check() && auth()->user()->foto_perfil)
@@ -54,6 +58,7 @@
                     </label>
                     <input
                         type="file"
+                        accept="image/jpeg,image/png,image/gif,image/webp"
                         name="foto"
                         id="foto"
                         class="hidden-file"

@@ -14,6 +14,7 @@ class TrimStrings extends Middleware
     protected $except = [
         "current_password",
         "password",
+        "txSenha",
         "password_confirmation",
     ];
 }

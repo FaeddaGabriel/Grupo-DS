@@ -5,6 +5,8 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 use Carbon\Carbon;
 
 class UsuarioSeeder extends Seeder
@@ -16,6 +18,12 @@ class UsuarioSeeder extends Seeder
      */
     public function run()
     {
+        if (!app()->environment("local", "testing")) {
+            throw new \RuntimeException(
+                "Use os dados de demonstração apenas em ambiente local ou de teste.",
+            );
+        }
+
         $nomesFemininos = [
             "Maria",
             "Ana",
@@ -97,36 +105,53 @@ class UsuarioSeeder extends Seeder
             "Elaine Borges",
         ];
 
-        $usuarios = [
-            [
-                "name" => "admin",
-                "email" => "adm@gmail.com",
-                "password" => Hash::make("123"),
-                "sexo" => "Masculino",
-                "nivel_acesso" => 0,
+        $usuarios = [];
+        $contas = Validator::make(config("demo"), [
+            "admin_email" =>
+                "nullable|required_with:admin_password|email|max:255|different:user_email|unique:users,email",
+            "admin_password" =>
+                "nullable|required_with:admin_email|string|min:12|max:72",
+            "user_email" =>
+                "nullable|required_with:user_password|email|max:255|unique:users,email",
+            "user_password" =>
+                "nullable|required_with:user_email|string|min:12|max:72",
+        ])->validate();
+
+        foreach (["admin" => 0, "user" => 1] as $tipo => $nivel) {
+            $email = $contas[$tipo . "_email"] ?? null;
+            if ($email === null || $email === "") {
+                continue;
+            }
+
+            $senha = $contas[$tipo . "_password"];
+            if (strlen($senha) > 72) {
+                throw new \InvalidArgumentException(
+                    "A senha de demonstração deve ter no máximo 72 bytes.",
+                );
+            }
+
+            $usuarios[] = [
+                "name" =>
+                    $nivel === 0
+                        ? "Administrador de demonstração"
+                        : "Usuário de demonstração",
+                "email" => $email,
+                "password" => Hash::make($senha),
+                "sexo" => "N/I",
+                "nivel_acesso" => $nivel,
                 "created_at" => Carbon::now(),
                 "updated_at" => Carbon::now(),
-            ],
-            [
-                "name" => "Usuario",
-                "email" => "teste@gmail.com",
-                "password" => Hash::make("123"),
-                "sexo" => "Feminino",
-                "nivel_acesso" => 1,
-                "created_at" => Carbon::now(),
-                "updated_at" => Carbon::now(),
-            ],
-        ];
+            ];
+        }
 
         // Cria 60 usuários de teste com chance de sexo "Não informado"
         for ($i = 0; $i < 60; $i++) {
             $diasAtras = rand(0, 365);
             $dataRegistro = Carbon::now()->subDays($diasAtras);
-            $nivelAcesso = $i % 5 == 0 ? 0 : 1;
 
             $nomeCompleto = $nomes[$i % count($nomes)] . " " . ($i + 1);
             $primeiroNome = explode(" ", $nomes[$i % count($nomes)])[0];
-            $email = "usuario" . ($i + 1) . "@sportsking.com";
+            $email = Str::uuid() . "@example.test";
 
             // Determina o sexo com chance de "Não informado"
             $chance = rand(1, 100);
@@ -142,9 +167,9 @@ class UsuarioSeeder extends Seeder
             $usuarios[] = [
                 "name" => $nomeCompleto,
                 "email" => $email,
-                "password" => Hash::make("senha123"),
+                "password" => Hash::make(Str::random(40)),
                 "sexo" => $sexoUsuario,
-                "nivel_acesso" => $nivelAcesso,
+                "nivel_acesso" => 1,
                 "created_at" => $dataRegistro,
                 "updated_at" => $dataRegistro,
             ];
@@ -152,8 +177,8 @@ class UsuarioSeeder extends Seeder
 
         DB::table("users")->insert($usuarios);
 
-        $this->command->info(
-            "62 usuários de teste criados com sucesso! (incluindo sexo 'Não informado')",
+        $this->command?->info(
+            count($usuarios) . " usuários de demonstração criados.",
         );
     }
 }

@@ -38,7 +38,7 @@
                     </div>
                     <script>
                         const alertDiv =
-                            document.getElementById('alert-success');
+                            document.getElementById('alert-message');
                         setTimeout(() => {
                             alertDiv.remove();
                         }, 3000);
@@ -50,9 +50,14 @@
                     type="text"
                     id="name"
                     name="txContNome"
+                    value="{{ old("txContNome") }}"
                     placeholder="Digite seu nome de usuário"
                     required
                 />
+                @error("txContNome")
+                    <p role="alert">{{ $message }}</p>
+                @enderror
+
                 <br />
 
                 <label for="email">E-mail</label>
@@ -60,18 +65,27 @@
                     type="email"
                     id="email"
                     name="txContEmail"
+                    value="{{ old("txContEmail") }}"
                     placeholder="Digite seu e-mail"
                     required
                 />
+                @error("txContEmail")
+                    <p role="alert">{{ $message }}</p>
+                @enderror
 
                 <label for="feedback">Fale conosco</label>
                 <input
                     type="text"
                     id="feedback"
                     name="txContMsg"
+                    value="{{ old("txContMsg") }}"
                     placeholder="Escreva seu feedback aqui"
                     required
                 />
+                @error("txContMsg")
+                    <p role="alert">{{ $message }}</p>
+                @enderror
+
                 <br />
 
                 <button class="btn" type="submit" value="Salvar">Enviar</button>
