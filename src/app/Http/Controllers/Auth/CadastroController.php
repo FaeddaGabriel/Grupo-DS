@@ -19,7 +19,17 @@ class CadastroController extends Controller
         $request->validate([
             "txNome" => "required|string|max:255",
             "txEmail" => "required|string|email|max:255|unique:users,email",
-            "txSenha" => "required|string|min:3",
+            "txSenha" => [
+                "required",
+                "string",
+                "min:12",
+                "max:72",
+                function ($attribute, $value, $fail) {
+                    if (is_string($value) && strlen($value) > 72) {
+                        $fail("A senha deve ter no máximo 72 bytes.");
+                    }
+                },
+            ],
             "txSexo" => "required|string",
         ]);
 

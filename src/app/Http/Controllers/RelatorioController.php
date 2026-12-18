@@ -2,9 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Response;
 use Barryvdh\DomPDF\Facade\Pdf;
 use App\Models\User;
 use App\Models\ContatoModel;
@@ -37,121 +34,102 @@ class RelatorioController extends Controller
 
         // return $pdf->stream('documento.pdf'); // Exibe o PDF no navegador
     }
-    /// CSV Usuarios
     public function userCsv()
     {
-        $sql = "select * from users";
+        $usuarios = User::query()->select(
+            "id",
+            "name",
+            "email",
+            "sexo",
+            "nivel_acesso",
+            "created_at",
+        );
 
-        $queryJson = DB::select($sql);
-
-        // Nome do arquivo CSV
-        $filename = "user_csv.csv";
-
-        // Cabeçalho do arquivo
-
-        $headers = [
-            "Content-Type" => "text/csv;charset=utf-8",
-            "Content-Disposition" => 'attachment; filename="' . $filename . '"',
-        ];
-
-        //Cabeçalho
-
-        $file = fopen("php://output", "w");
-
-        fclose($file);
-
-        // Gera o arquivo CSV
-        $callback = function () use ($queryJson) {
-            $file = fopen("php://output", "w");
-
-            //Cabeçalho
-            $col1 = "ID";
-            $col2 = "Nome";
-            $col3 = mb_convert_encoding("Email", "ISO-8859-1");
-            $col4 = "Sexo";
-            $col5 = mb_convert_encoding("Nível Acesso", "ISO-8859-1");
-            $col6 = mb_convert_encoding("Criado em", "ISO-8859-1");
-
-            $escreve = fwrite($file, "$col1;$col2;$col3;$col4;$col5;$col6;");
-
-            foreach ($queryJson as $d) {
-                $data1 = $d->id;
-                $data2 = mb_convert_encoding($d->name, "ISO-8859-1");
-                $data3 = $d->email;
-                $data4 = mb_convert_encoding($d->sexo ?: "N/I", "ISO-8859-1");
-                $data5 = mb_convert_encoding(
-                    $d->nivel_acesso == 0 ? "Administrador" : "Usuário Comum",
-                    "ISO-8859-1",
-                );
-                $data6 = mb_convert_encoding(
-                    date("d/m/Y H:i", strtotime($d->created_at)),
-                    "ISO-8859-1",
-                );
-                $escreve = fwrite(
-                    $file,
-                    "\n$data1;$data2;$data3;$data4;$data5;$data6;",
-                );
-            }
-            fclose($file);
-        };
-
-        // Retorna o arquivo CSV para download
-        return Response::stream($callback, 200, $headers);
+        return $this->csv(
+            "user_csv.csv",
+            ["ID", "Nome", "Email", "Sexo", "Nível Acesso", "Criado em"],
+            $usuarios
+                ->lazyById()
+                ->map(
+                    fn(User $user) => [
+                        $user->id,
+                        $user->name,
+                        $user->email,
+                        $user->sexo ?: "N/I",
+                        $user->nivel_acesso == 0
+                            ? "Administrador"
+                            : "Usuário Comum",
+                        date("d/m/Y H:i", strtotime($user->created_at)),
+                    ],
+                ),
+        );
     }
-    // CSV Contato
+
     public function contatoCsv()
     {
-        $sql = "select * from tbcontato";
+        $contatos = ContatoModel::query()->select(
+            "idContato",
+            "nomeContato",
+            "emailContato",
+            "mensagemContato",
+            "created_at",
+        );
 
-        $queryJson = DB::select($sql);
+        return $this->csv(
+            "contato_csv.csv",
+            ["ID", "Nome", "Email", "Mensagem", "Data"],
+            $contatos
+                ->lazyById(column: "idContato")
+                ->map(
+                    fn(ContatoModel $contato) => [
+                        $contato->idContato,
+                        $contato->nomeContato,
+                        $contato->emailContato,
+                        $contato->mensagemContato,
+                        $contato->created_at
+                            ? date("d/m/Y H:i", strtotime($contato->created_at))
+                            : "",
+                    ],
+                ),
+        );
+    }
 
-        // Nome do arquivo CSV
-        $filename = "contato_csv.csv";
+    private function csv(string $filename, array $headers, iterable $rows)
+    {
+        return response()->streamDownload(
+            function () use ($headers, $rows) {
+                $output = fopen("php://output", "w");
 
-        // Cabeçalho do arquivo
+                try {
+                    fputcsv($output, $headers, ";", '"', "");
 
-        $headers = [
-            "Content-Type" => "text/csv;charset=utf-8",
-            "Content-Disposition" => 'attachment; filename="' . $filename . '"',
-        ];
+                    foreach ($rows as $row) {
+                        fputcsv(
+                            $output,
+                            array_map($this->safeCsvCell(...), $row),
+                            ";",
+                            '"',
+                            "",
+                        );
+                    }
+                } finally {
+                    fclose($output);
+                }
+            },
+            $filename,
+            ["Content-Type" => "text/csv; charset=UTF-8"],
+        );
+    }
 
-        //Cabeçalho
+    private function safeCsvCell(mixed $value): mixed
+    {
+        if (
+            is_string($value) &&
+            preg_match('/^[\p{Z}\p{C}]*(?:[\t\r\n]|[=+@＝＋＠\-－])/u', $value)
+        ) {
+            return "'" . $value;
+        }
 
-        $file = fopen("php://output", "w");
-
-        fclose($file);
-
-        // Gera o arquivo CSV
-        $callback = function () use ($queryJson) {
-            $file = fopen("php://output", "w");
-
-            //Cabeçalho
-            $col1 = "ID";
-            $col2 = "Nome";
-            $col3 = mb_convert_encoding("Email", "ISO-8859-1");
-            $col4 = mb_convert_encoding("Mensagem", "ISO-8859-1");
-            $col5 = mb_convert_encoding("Data", "ISO-8859-1");
-
-            $escreve = fwrite($file, "$col1;$col2;$col3;$col4;$col5;");
-
-            foreach ($queryJson as $d) {
-                $data1 = $d->idContato;
-                $data2 = mb_convert_encoding($d->nomeContato, "ISO-8859-1");
-                $data3 = $d->emailContato;
-                $data4 = mb_convert_encoding($d->mensagemContato, "ISO-8859-1");
-                $data5 = mb_convert_encoding(
-                    date("d/m/Y H:i", strtotime($d->created_at)),
-                    "ISO-8859-1",
-                );
-                $escreve = fwrite(
-                    $file,
-                    "\n$data1;$data2;$data3;$data4;$data5;",
-                );
-            }
-            fclose($file);
-        };
-
-        // Retorna o arquivo CSV para download
-        return Response::stream($callback, 200, $headers);
+        return $value;
     }
 }
